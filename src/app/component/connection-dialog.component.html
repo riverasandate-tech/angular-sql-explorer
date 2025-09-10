@@ -1,0 +1,23 @@
+<h2 mat-dialog-title>Conectar a la base de datos</h2>
+<div mat-dialog-content>
+  <mat-form-field appearance="fill" style="width:100%">
+    <mat-label>Usuario</mat-label>
+    <input matInput [(ngModel)]="user" />
+  </mat-form-field>
+  <mat-form-field appearance="fill" style="width:100%">
+    <mat-label>Contraseña</mat-label>
+    <input matInput [(ngModel)]="password" type="password" />
+  </mat-form-field>
+  <mat-form-field appearance="fill" style="width:100%">
+    <mat-label>Servidor</mat-label>
+    <input matInput [(ngModel)]="server" />
+  </mat-form-field>
+  <mat-form-field appearance="fill" style="width:100%">
+    <mat-label>Base de datos</mat-label>
+    <input matInput [(ngModel)]="database" />
+  </mat-form-field>
+  <div *ngIf="error" style="color:red; margin-top:8px">{{error}}</div>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="connect()" [disabled]="loading">Conectar</button>
+</div>
